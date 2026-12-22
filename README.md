@@ -67,6 +67,10 @@ Currently the available options are:
 | `ELASTICSEARCH_SNIFF_TIMEOUT` | integer | Corresponds to the Elasticsearch client's `sniff_timeout` parameter | `10` |
 | `ELASTICSEARCH_HTTP_COMPRESS` | boolean | Corresponds to the Elasticsearch client's `http_compress` parameter | `False` |
 | `ELASTICSEARCH_TIMEOUT` | integer | Corresponds to the Elasticsearch client's `timeout` parameter | `60` |
+| `ELASTICSEARCH_USERNAME`      | string           | Username for http/basic auth; can also be set via an env var. Only used if password is set | `'elastic'`        |
+| `ELASTICSEARCH_PASSWORD`     | string           | Password for http/basic auth; can also be set via an env var (optional)            | `None` (no auth)        |
+| `ELASTICSEARCH_CERTS`     | string           | Path to cacert bundle (optional)            | `None` (no certs)        |
+
 
 The configuration file can be a Python file. It is read using Flask's `from_envvar` function.
 
