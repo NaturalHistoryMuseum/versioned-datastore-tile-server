@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
+
 import itertools
+import os
+
 from PIL import Image
 from elasticsearch import Elasticsearch
 from flask import Flask, send_file, request, jsonify
@@ -48,14 +51,32 @@ def init_elasticsearch():
     to reinstantiate the elasticsearch client because it can't handle the forking - it produces all
     kinds of weird errors during concurrent multiprocess use if you don't do this.
     """
-    app.client = Elasticsearch(hosts=app.config['ELASTICSEARCH_HOSTS'],
-                               sniff_on_start=app.config['ELASTICSEARCH_SNIFF_ON_START'],
-                               sniff_on_connection_fail=app.config[
-                                   'ELASTICSEARCH_SNIFF_ON_CONNECTION_FAIL'],
-                               sniffer_timeout=app.config['ELASTICSEARCH_SNIFFER_TIMEOUT'],
-                               sniff_timeout=app.config['ELASTICSEARCH_SNIFF_TIMEOUT'],
-                               http_compress=app.config['ELASTICSEARCH_HTTP_COMPRESS'],
-                               timeout=app.config['ELASTICSEARCH_TIMEOUT'])
+    # required config
+    opts = {
+        'hosts': app.config['ELASTICSEARCH_HOSTS'],
+        'sniff_on_start': app.config['ELASTICSEARCH_SNIFF_ON_START'],
+        'sniff_on_connection_fail': app.config['ELASTICSEARCH_SNIFF_ON_CONNECTION_FAIL'],
+        'sniffer_timeout': app.config['ELASTICSEARCH_SNIFFER_TIMEOUT'],
+        'sniff_timeout': app.config['ELASTICSEARCH_SNIFF_TIMEOUT'],
+        'http_compress': app.config['ELASTICSEARCH_HTTP_COMPRESS'],
+        'timeout': app.config['ELASTICSEARCH_TIMEOUT'],
+    }
+
+    # use username + password if provided
+    pwd_var = 'ELASTICSEARCH_PASSWORD'
+    pwd = os.getenv(pwd_var, default=app.config.get(pwd_var))
+    if pwd is not None:
+        usr_var = 'ELASTICSEARCH_USERNAME'
+        usr = os.getenv(usr_var, default=app.config[usr_var])
+        # in v8 this becomes 'basic_auth'
+        opts['http_auth'] = (usr, pwd)
+
+    # set certs path if provided in the config
+    certs = app.config.get('ELASTICSEARCH_CERTS')
+    if certs is not None:
+        opts['ca_certs'] = certs
+
+    app.client = Elasticsearch(**opts)
 
 
 # create an elasticsearch client for us to use
