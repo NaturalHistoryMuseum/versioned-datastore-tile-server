@@ -67,8 +67,8 @@ Currently the available options are:
 | `ELASTICSEARCH_SNIFF_TIMEOUT` | integer | Corresponds to the Elasticsearch client's `sniff_timeout` parameter | `10` |
 | `ELASTICSEARCH_HTTP_COMPRESS` | boolean | Corresponds to the Elasticsearch client's `http_compress` parameter | `False` |
 | `ELASTICSEARCH_TIMEOUT` | integer | Corresponds to the Elasticsearch client's `timeout` parameter | `60` |
-| `ELASTICSEARCH_USERNAME`      | string           | Username for http/basic auth; can also be set via an env var. Only used if password is set | `'elastic'`        |
-| `ELASTICSEARCH_PASSWORD`     | string           | Password for http/basic auth; can also be set via an env var (optional)            | `None` (no auth)        |
+| `ELASTICSEARCH_USERNAME`      | string           | Username for http/basic auth; can also be set via an env var (`TILE_ELASTICSEARCH_USERNAME`). Only used if password is set | `'elastic'`        |
+| `ELASTICSEARCH_PASSWORD`     | string           | Password for http/basic auth; can also be set via an env var (`TILE_ELASTICSEARCH_PASSWORD`). Optional          | `None` (no auth)        |
 | `ELASTICSEARCH_CERTS`     | string           | Path to cacert bundle (optional)            | `None` (no certs)        |
 
 

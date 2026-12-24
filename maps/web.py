@@ -64,10 +64,10 @@ def init_elasticsearch():
 
     # use username + password if provided
     pwd_var = 'ELASTICSEARCH_PASSWORD'
-    pwd = os.getenv(pwd_var, default=app.config.get(pwd_var))
+    pwd = os.getenv('TILE_' + pwd_var, default=app.config.get(pwd_var))
     if pwd is not None:
         usr_var = 'ELASTICSEARCH_USERNAME'
-        usr = os.getenv(usr_var, default=app.config[usr_var])
+        usr = os.getenv('TILE_' + usr_var, default=app.config[usr_var])
         # in v8 this becomes 'basic_auth'
         opts['http_auth'] = (usr, pwd)
 
